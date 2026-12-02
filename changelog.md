@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [0.8.10] - 2026-12-02
+
+### Fixed
+
+- Read `toJSON` getters only once per value in JSON console and file logs by updating `@kitschpatrol/safe-stable-stringify`.
+
+### Documentation
+
+- Expand the inline TypeScript documentation for options passed to custom `inspect` callbacks in the standalone build.
+
+### Maintenance
+
+- Refresh `@kitschpatrol/node-inspect-extracted` for browser object inspection and allow `next-json` updates within the `0.5` series starting at `0.5.3`.
+- Refresh pnpm, Vitest and its Playwright integration, `chagent`, and the GitHub release action.
+- Refresh pnpm release-age exemptions and remove the obsolete `unrs-resolver` build approval.
+
 ## [0.8.9] - 2026-11-20
 
 ### Changed
@@ -411,3 +427,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [0.8.7]: https://github.com/kitschpatrol/lognow/compare/v0.8.6...v0.8.7
 [0.8.8]: https://github.com/kitschpatrol/lognow/compare/v0.8.7...v0.8.8
 [0.8.9]: https://github.com/kitschpatrol/lognow/compare/v0.8.8...v0.8.9
+[0.8.10]: https://github.com/kitschpatrol/lognow/compare/v0.8.9...v0.8.10
