@@ -24,6 +24,9 @@ export default defineConfig({
 			{
 				// Node project
 				test: {
+					// Import dependencies like Node.js does. By default, Vitest wraps those with
+					// a default export in a proxy, which slows them down in the benchmarks.
+					deps: { interopDefault: false },
 					environment: 'node',
 					include: ['test/node/**/*.{test,spec}.{js,ts}'],
 					name: 'node',
