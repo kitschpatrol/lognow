@@ -21,11 +21,12 @@ export class HierarchicalContextManager extends DefaultContextManager {
 	override onChildLoggerCreated(params: OnChildLoggerCreatedParams) {
 		super.onChildLoggerCreated(params)
 
-		// eslint-disable-next-line ts/no-unsafe-assignment, unicorn/no-null
-		const parentName = params.parentLogger.getContext().name ?? null
+		// Each getContext() call evaluates every lazy value in the context
+
+		const { name, parentNames } = params.parentLogger.getContext()
 		params.childContextManager.appendContext({
-			// eslint-disable-next-line ts/no-unsafe-assignment
-			parentNames: [...(params.parentLogger.getContext().parentNames ?? []), parentName],
+			// eslint-disable-next-line ts/no-unsafe-assignment, unicorn/no-null
+			parentNames: [...(parentNames ?? []), name ?? null],
 		})
 	}
 }

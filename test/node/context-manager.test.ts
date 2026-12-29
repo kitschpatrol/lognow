@@ -2,7 +2,8 @@
  * HierarchicalContextManager tests
  */
 
-import { describe, expect, it } from 'vitest'
+import { lazy } from 'loglayer'
+import { describe, expect, it, vi } from 'vitest'
 import { HierarchicalContextManager } from '../../src/loglayer/hierarchical-context-manager.js'
 import { createLogger, getChildLogger } from '../../src/node/index.js'
 
@@ -107,6 +108,25 @@ describe('HierarchicalContextManager', () => {
 		expect(context).toHaveProperty('childData', 'specific')
 		expect(context).toHaveProperty('name', 'child')
 		expect(context.parentNames).toContain('parent')
+	})
+
+	it('should evaluate lazy parent context once per child', () => {
+		const getRequestId = vi.fn(() => 'abc-123')
+		const parent = createLogger({ logToConsole: false, name: 'parent' })
+		parent.withContext({ requestId: lazy(getRequestId) })
+
+		getChildLogger(parent, 'child')
+
+		expect(getRequestId).toHaveBeenCalledOnce()
+	})
+
+	it('should resolve a lazy parent name', () => {
+		const parent = createLogger({ logToConsole: false })
+		parent.withContext({ name: lazy(() => 'lazy-parent') })
+
+		const child = getChildLogger(parent, 'child')
+
+		expect(child.getContext().parentNames).toEqual(['lazy-parent'])
 	})
 
 	it('should create independent child contexts', () => {
