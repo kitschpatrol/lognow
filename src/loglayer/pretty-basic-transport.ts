@@ -7,11 +7,13 @@ import type {
 // import type { InspectOptions } from 'node:util'
 import { BaseTransport, LogLevel } from '@loglayer/transport'
 import { defu } from 'defu'
+// Pinned to 0.2.2: version 0.2.4 creates an `Intl.Segmenter` on import, which
+// adds about 7 ms to startup, and only uses it for wrapping modes we don't use.
+import { wrapAnsi } from 'fast-wrap-ansi'
 // Tinyrainbow auto-enables in Chrome consoles, which render ANSI colors
 // natively. Don't switch to per-target console styling (e.g. xpl/ansicolor's
 // asChromeConsoleLogArguments) — it had bugs in Safari.
 import c from 'tinyrainbow'
-import wrapAnsi from 'wrap-ansi'
 import type { ILogBasic, LogBasicTypedTarget } from '../log'
 import {
 	createLogBasicTypedTarget,

@@ -2,12 +2,11 @@ import type { LogLayerTransportParams } from '@loglayer/transport'
 import type { ILogLayer, LogLayerTransport } from 'loglayer'
 import { defu } from 'defu'
 import filenamify from 'filenamify'
-import { NJSON } from 'next-json'
+import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 import { inspect as nodeInspect } from 'node:util'
-import { readPackageUpSync } from 'read-package-up'
 import terminalSize from 'terminal-size'
 import untildify from 'untildify'
 import type { PlatformAdapter } from '../log.js'
@@ -53,6 +52,45 @@ function getPlatformLogPath(resolvedName = 'app'): string {
 	return path.join(env.XDG_STATE_HOME ?? path.join(homedir, '.local', 'state'), resolvedName)
 }
 
+/**
+ * Find the nearest `package.json`, searching up from the given directory.
+ */
+function findPackageJson(directory: string): string | undefined {
+	const file = path.join(directory, 'package.json')
+	if (fs.existsSync(file) && fs.statSync(file).isFile()) {
+		return file
+	}
+
+	const parent = path.dirname(directory)
+	return parent === directory ? undefined : findPackageJson(parent)
+}
+
+/**
+ * Read the name from the nearest `package.json`. Done by hand because
+ * `read-package-up` loads a full manifest validator, which added about 20 ms to
+ * the startup of every program that imports lognow.
+ *
+ * @throws {Error} If the file can't be read or isn't valid JSON.
+ */
+function readPackageName(): string | undefined {
+	const file = findPackageJson(process.cwd())
+	if (file === undefined) {
+		return undefined
+	}
+
+	try {
+		const packageJson: unknown = JSON.parse(fs.readFileSync(file, 'utf8'))
+		return typeof packageJson === 'object' &&
+			packageJson !== null &&
+			'name' in packageJson &&
+			typeof packageJson.name === 'string'
+			? packageJson.name.trim()
+			: undefined
+	} catch (error) {
+		throw new Error(`Could not read the default logger name from "${file}".`, { cause: error })
+	}
+}
+
 // Cache the package name since it never changes at runtime.
 let cachedName: string | undefined
 let nameResolved = false
@@ -66,7 +104,7 @@ function getName(): string | undefined {
 		return cachedName
 	}
 
-	cachedName = isElectronMain() ? 'Main' : readPackageUpSync()?.packageJson.name
+	cachedName = isElectronMain() ? 'Main' : readPackageName()
 
 	nameResolved = true
 	return cachedName
@@ -179,9 +217,12 @@ function registerRendererLogReceiver(logger: ILogLayer): void {
 // Register the IPC listener once when running in the Electron main process.
 // The dynamic import keeps `electron` out of plain Node.js module graphs
 // (statically importing it there throws, since the npm `electron` package is
-// just a path stub outside the Electron binary).
+// just a path stub outside the Electron binary). Only this listener uses
+// `next-json`, so it's also loaded here instead of at startup.
 if (isElectronMain()) {
-	void import('electron').then(({ ipcMain }) => {
+	void import('electron').then(async ({ ipcMain }) => {
+		const { NJSON: njson } = await import('next-json')
+
 		ipcMain.on(LOGNOW_ELECTRON_IPC_CHANNEL, (_, message: string) => {
 			if (rendererLogReceivers.size === 0) {
 				if (!droppedMessageWarningShown) {
@@ -194,7 +235,7 @@ if (isElectronMain()) {
 				return
 			}
 
-			const params = NJSON.parse<LogLayerTransportParams>(message)
+			const params = njson.parse<LogLayerTransportParams>(message)
 
 			for (const logger of rendererLogReceivers) {
 				logger.raw({

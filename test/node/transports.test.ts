@@ -2,12 +2,35 @@
  * Transport tests for Node.js environment
  */
 
+import { stripVTControlCharacters } from 'node:util'
 import { describe, expect, it, vi } from 'vitest'
 import { JsonBasicTransport } from '../../src/loglayer/json-basic-transport.js'
 import { PrettyBasicTransport } from '../../src/loglayer/pretty-basic-transport.js'
 import { createLogger } from '../../src/node/index.js'
 
 const TIMESTAMP_REGEX = /\d{2}:\d{2}:\d{2}\.\d{3}/v
+
+function red(text: string): string {
+	return `\u{1B}[31m${text}\u{1B}[39m`
+}
+
+/** Log a message to a 20-column terminal and return the lines written. */
+function getPrettyLines(message: string): string[] {
+	const write = vi.fn<(chunk: string) => void>()
+	new PrettyBasicTransport({
+		colorize: false,
+		getTerminalWidth: () => 20,
+		logger: { write },
+		showLevel: false,
+		showTime: false,
+	}).shipToLogger({ context: {}, logLevel: 'info', messages: [message] })
+
+	return write.mock.calls
+		.map(([chunk]) => chunk)
+		.join('')
+		.trimEnd()
+		.split('\n')
+}
 
 describe('PrettyBasicTransport', () => {
 	it('should create a pretty transport', () => {
@@ -155,6 +178,28 @@ describe('PrettyBasicTransport', () => {
 
 		expect(colorTransport).toBeDefined()
 		expect(noColorTransport).toBeDefined()
+	})
+
+	it('should wrap long messages at the terminal width', () => {
+		const lines = getPrettyLines('one two three four five six seven')
+
+		expect(lines).toEqual(['| one two three four', 'five six seven'])
+	})
+
+	it('should measure wide characters and ignore color codes when wrapping', () => {
+		// Each of these characters is two columns wide
+		const lines = getPrettyLines(red('日本語 日本語 日本語 日本語'))
+
+		expect(lines.map((line) => stripVTControlCharacters(line))).toEqual([
+			'| 日本語 日本語',
+			'日本語 日本語',
+		])
+	})
+
+	it('should keep message colors on every wrapped line', () => {
+		const lines = getPrettyLines(red('one two three four five six seven'))
+
+		expect(lines).toEqual([`| ${red('one two three four')}`, red('five six seven')])
 	})
 
 	it('should respect NO_COLOR environment variable', () => {

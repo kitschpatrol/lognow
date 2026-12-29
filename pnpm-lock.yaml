@@ -209,6 +209,9 @@ importers:
       defu:
         specifier: ^6.1.7
         version: 6.1.7
+      fast-wrap-ansi:
+        specifier: 0.2.2
+        version: 0.2.2
       filenamify:
         specifier: ^7.0.3
         version: 7.0.3
@@ -218,9 +221,6 @@ importers:
       next-json:
         specifier: ^0.5.3
         version: 0.5.3
-      read-package-up:
-        specifier: ^12.0.0
-        version: 12.0.0
       serialize-error:
         specifier: ^13.1.0
         version: 13.1.0
@@ -233,9 +233,6 @@ importers:
       untildify:
         specifier: ^6.0.0
         version: 6.0.0
-      wrap-ansi:
-        specifier: ^10.0.2
-        version: 10.0.2
     devDependencies:
       '@arethetypeswrong/cli':
         specifier: ^0.18.5

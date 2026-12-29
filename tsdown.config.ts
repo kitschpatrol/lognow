@@ -27,11 +27,11 @@ export default defineConfig([
 				'@loglayer/context-manager',
 				'@loglayer/transport',
 				'defu',
+				'fast-wrap-ansi',
 				'loglayer',
 				'next-json',
 				'serialize-error',
 				'tinyrainbow',
-				'wrap-ansi',
 			],
 			// Everything is bundled by design, so the accidental-inlining
 			// whitelist doesn't apply here
