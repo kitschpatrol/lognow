@@ -154,7 +154,10 @@ export class PrettyBasicTransport extends BaseTransport<ILogBasic> {
 			// Skip expensive wrapAnsi when the string is short enough that
 			// wrapping can't occur. ANSI escapes inflate .length but are
 			// zero-width, so if .length <= maxWidth it definitely fits.
-			prefixAndMessages = joined.length <= maxWidth ? joined : wrapAnsi(joined, maxWidth)
+			prefixAndMessages =
+				joined.length <= maxWidth || fitsOnOneLine(joined, maxWidth)
+					? joined
+					: wrapAnsi(joined, maxWidth)
 		}
 
 		// Type narrowing based on the discriminated union
@@ -312,6 +315,25 @@ export class PrettyBasicTransport extends BaseTransport<ILogBasic> {
 	styleMessages(messages: unknown[]): string {
 		return messages.map((message) => this.style(message)).join(' ')
 	}
+}
+
+// eslint-disable-next-line no-control-regex
+const COLOR_CODE_REGEX = /\u{1B}\[\d+m/gv
+const PRINTABLE_ASCII_REGEX = /^[\u{20}-\u{7E}]+$/v
+
+/**
+ * Check if a string fits on one line once its color codes are ignored, in which
+ * case wrapAnsi returns it unchanged. Outer spaces and anything but printable
+ * ASCII don't count as fitting, because wrapAnsi trims, normalizes, or measures
+ * them.
+ */
+function fitsOnOneLine(text: string, maxWidth: number): boolean {
+	const visibleText = text.replaceAll(COLOR_CODE_REGEX, '')
+	return (
+		visibleText.length <= maxWidth &&
+		visibleText === visibleText.trim() &&
+		PRINTABLE_ASCII_REGEX.test(visibleText)
+	)
 }
 
 function formatTime(date: Date, colorize: boolean): string {

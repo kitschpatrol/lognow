@@ -215,6 +215,20 @@ describe('PrettyBasicTransport', () => {
 		expect(lines).toEqual([`| ${red('one two three four')}`, red('five six seven')])
 	})
 
+	it('should not wrap when only the color codes exceed the terminal width', () => {
+		const message = red('one two three')
+
+		expect(getPrettyLines(message)).toEqual([`| ${message}`])
+	})
+
+	it('should trim trailing spaces when only the color codes exceed the terminal width', () => {
+		expect(getPrettyLines(red('one two   '))).toEqual([`| ${red('one two')}`])
+	})
+
+	it('should trim every line when only the color codes exceed the terminal width', () => {
+		expect(getPrettyLines(`${red('one  ')}\nthree`)).toEqual([`| ${red('one')}`, 'three'])
+	})
+
 	it('should respect NO_COLOR environment variable', () => {
 		const originalNoColor = process.env.NO_COLOR
 		process.env.NO_COLOR = '1'
