@@ -10,8 +10,10 @@ import { createLogger } from '../../src/node/index.js'
 
 const TIMESTAMP_REGEX = /\d{2}:\d{2}:\d{2}\.\d{3}/v
 
+const ESCAPE = '\u{1B}'
+
 function red(text: string): string {
-	return `\u{1B}[31m${text}\u{1B}[39m`
+	return `${ESCAPE}[31m${text}${ESCAPE}[39m`
 }
 
 /** Log a message to a 20-column terminal and return the lines written. */

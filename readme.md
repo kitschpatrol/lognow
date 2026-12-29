@@ -367,11 +367,11 @@ setDefaultLogOptions({
 log.info('File this away')
 ```
 
-| Platform | Default Log Location                  |
-| -------- | ------------------------------------- |
-| macOS    | `~/Library/Logs/My Application/`      |
-| Linux    | `~/.local/state/My Application/logs/` |
-| Windows  | `%LOCALAPPDATA%\My Application\logs\` |
+| Platform | Default Log Location                 |
+| -------- | ------------------------------------ |
+| macOS    | `~/Library/Logs/My Application/`     |
+| Linux    | `~/.local/state/My Application/`     |
+| Windows  | `%LOCALAPPDATA%\My Application\Log\` |
 
 ### Custom Log Directory
 
@@ -518,7 +518,7 @@ import { getChildLogger, log } from 'lognow'
 import { greet, setLogger } from 'the-library'
 
 // The library we've imported has its own lognow instance:
-greet()
+greet('world')
 
 // In our application, we can use the default logger:
 log.info('Hello from application!')
@@ -529,10 +529,10 @@ setLogger(getChildLogger(log, 'child'))
 
 // Now the library logs run through the application's logger,
 // with the chain of inheritance in the context object.
-greet()
+greet('world')
 ```
 
-If the library consumer doesn't want to use `lognow`or `LogLayer`, they can still inject a `Console`- or `WritableStream`-like logger instance into the library to receive basic messages _without_ additional dependencies:
+If the library consumer doesn't want to use `lognow` or `LogLayer`, they can still inject a `Console`- or `WritableStream`-like logger instance into the library to receive basic messages _without_ additional dependencies:
 
 `the-application.ts`:
 
@@ -542,7 +542,7 @@ import { greet, setLogger } from 'the-library'
 setLogger(console)
 
 // Now the library's logs go straight to the passed `console` instance:
-greet()
+greet('world')
 ```
 
 Or, since LogLayer provides [many additional transport adapters](https://loglayer.dev/transports/), it's easy for library consumers to integrate with their existing logging infrastructure of choice by defining a LogLayer instance to their liking:
@@ -568,8 +568,8 @@ const log = new LogLayer({
 setLogger(log)
 
 // Now the library's logs are passed to the pino logger:
-greet()
-// Logs: "Hello from library!"
+greet('world')
+// Logs: "Greeting user world"
 ```
 
 ## Background

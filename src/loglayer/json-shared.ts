@@ -30,9 +30,9 @@ export type ParamsToJsonStringOptions = {
  */
 export function paramsToLogEntry(
 	params: LogLayerTransportParams,
-	options?: ParamsToJsonStringOptions,
+	options: ParamsToJsonStringOptions = {},
 ): Record<string, unknown> {
-	const { staticData, timestampFn = () => new Date().toISOString() } = options ?? {}
+	const { staticData, timestampFn = () => new Date().toISOString() } = options
 
 	const { name, parentNames, timestamp, ...restOfContext } = (params.context ?? {}) as {
 		name?: string | undefined

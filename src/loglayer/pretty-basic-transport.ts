@@ -286,7 +286,7 @@ export class PrettyBasicTransport extends BaseTransport<ILogBasic> {
 		}
 
 		if (typeof value === 'number') {
-			return this.config.colorize ? c.yellow(value.toString()) : value.toString()
+			return this.config.colorize ? c.yellow(String(value)) : String(value)
 		}
 
 		if (typeof value === 'string') {
