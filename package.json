@@ -1,6 +1,6 @@
 {
 	"name": "lognow",
-	"version": "0.8.10",
+	"version": "0.9.0",
 	"description": "Quick and clean universal logging.",
 	"keywords": [
 		"logging",

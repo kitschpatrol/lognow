@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [0.9.0] - 2026-12-29
+
+### Changed
+
+- **Breaking:** Require Node.js `^22.12.0 || ^24.0.0 || >=26.0.0`, dropping support for Node.js 20 and versions of 22 before 22.12.0.
+- Reduce measured Node.js import time from 46 ms to 16 ms by reading `package.json` directly, switching to `fast-wrap-ansi`, and deferring `next-json` loading to the Electron main process in the Node.js build.
+- Trim the default logger name from the nearest `package.json`, accept names that npm considers invalid, and identify the file in errors for unreadable or malformed manifests.
+- Change the fallback log directory name and filename prefix from `-` to `default` when `package.json` omits the package name.
+- Preserve tabs in wrapped pretty output and skip wrapping when only ANSI color codes push a line past the terminal width.
+- Reuse formatted timestamps across log calls within the same millisecond and avoid parsing them again for pretty output.
+- Speed up JSON console and file logging by building each entry in one pass while preserving field order and omitting undefined values.
+- Speed up child logger creation by evaluating lazy parent context values once per child.
+
+### Fixed
+
+- Fix TypeScript errors when passing Node.js writable streams to `injectionHelper`, `logToConsole`, or `logJsonToConsole` by allowing `ILogBasic` targets whose `write()` method returns a boolean.
+
+### Documentation
+
+- Update the Node.js installation requirements and add an npm downloads badge to the README.
+- Correct the default log directories for Linux and Windows in the file logging example.
+- Pass the required name argument to `greet()` in the dependency injection examples and correct the expected Pino log message.
+
+### Maintenance
+
+- Remove `read-package-up`, replace `wrap-ansi` with `fast-wrap-ansi` pinned to `0.2.2` in the package and standalone browser bundle, and refresh `tinyrainbow` and `@types/node`.
+- Refresh pnpm, `@kitschpatrol/shared-config`, `chagent`, Playwright, `tsdown`, and `@arethetypeswrong/cli`, and simplify the ESLint and TypeScript configurations.
+- Refresh pnpm release-age exemptions, add targeted `glob` and ESLint peer dependency overrides, and enable `tsdown` skills.
+- Refresh the GitHub Actions for Node.js setup, dependency updates, repository metadata, and release notes, and verify release tags against the default branch with `git merge-base --is-ancestor`.
+- Expand regression tests for default logger names, writable streams, timestamp handling, pretty output wrapping, JSON field order, and lazy child logger context.
+- Disable Vitest's default import proxy in the Node.js test project to reduce benchmark overhead and refresh the performance baseline.
+
 ## [0.8.10] - 2026-12-02
 
 ### Fixed
@@ -428,3 +460,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [0.8.8]: https://github.com/kitschpatrol/lognow/compare/v0.8.7...v0.8.8
 [0.8.9]: https://github.com/kitschpatrol/lognow/compare/v0.8.8...v0.8.9
 [0.8.10]: https://github.com/kitschpatrol/lognow/compare/v0.8.9...v0.8.10
+[0.9.0]: https://github.com/kitschpatrol/lognow/compare/v0.8.10...v0.9.0
