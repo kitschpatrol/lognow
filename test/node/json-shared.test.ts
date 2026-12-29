@@ -6,7 +6,7 @@
 
 import type { LogLayerTransportParams } from '@loglayer/transport'
 import { describe, expect, it } from 'vitest'
-import { paramsToJsonString } from '../../src/loglayer/json-shared.js'
+import { paramsToJsonString, paramsToLogEntry } from '../../src/loglayer/json-shared.js'
 
 function baseParams(overrides: Partial<LogLayerTransportParams> = {}): LogLayerTransportParams {
 	return {
@@ -20,6 +20,37 @@ function baseParams(overrides: Partial<LogLayerTransportParams> = {}): LogLayerT
 function parse(value: string): Record<string, unknown> {
 	return JSON.parse(value) as Record<string, unknown>
 }
+
+describe('paramsToLogEntry', () => {
+	it('should keep a fixed key order', () => {
+		const entry = paramsToLogEntry(
+			baseParams({
+				context: { name: 'child', parentNames: ['parent'], requestId: '123', timestamp: 'now' },
+				error: new Error('boom'),
+				metadata: { key: 'value' },
+			}),
+		)
+
+		expect(Object.keys(entry)).toEqual([
+			'context',
+			'error',
+			'level',
+			'messages',
+			'metadata',
+			'name',
+			'parentNames',
+			'timestamp',
+		])
+	})
+
+	it('should leave out keys without a value', () => {
+		const entry = paramsToLogEntry(
+			baseParams({ context: { name: undefined }, error: undefined, metadata: {} }),
+		)
+
+		expect(Object.keys(entry)).toEqual(['level', 'messages', 'timestamp'])
+	})
+})
 
 describe('paramsToJsonString: metadata', () => {
 	it('should include metadata when it has properties', () => {

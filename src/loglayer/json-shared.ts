@@ -41,32 +41,19 @@ export function paramsToLogEntry(
 		timestamp?: string | undefined
 	}
 
-	const errorObject =
-		!('error' in params) || params.error === null || params.error === undefined
-			? undefined
-			: (params.error as unknown as Error)
-
-	const metadataObject =
-		params.metadata === undefined || !hasOwnProperties(params.metadata)
-			? undefined
-			: params.metadata
-
-	const restOfContextObject = hasOwnProperties(restOfContext) ? restOfContext : undefined
-
-	// Strip undefined values so inspect() doesn't render them
-	return Object.fromEntries(
-		Object.entries({
-			context: restOfContextObject,
-			error: errorObject,
-			level: params.logLevel,
-			messages: params.messages,
-			metadata: metadataObject,
-			name,
-			parentNames,
-			timestamp: timestamp ?? timestampFn(),
-			...(staticData && (typeof staticData === 'function' ? staticData() : staticData)),
-		}).filter(([, v]) => v !== undefined),
-	)
+	// Leave out undefined values so inspect() doesn't render them
+	return {
+		...(hasOwnProperties(restOfContext) && { context: restOfContext }),
+		...(params.error !== undefined && params.error !== null && { error: params.error }),
+		level: params.logLevel,
+		messages: params.messages,
+		...(params.metadata !== undefined &&
+			hasOwnProperties(params.metadata) && { metadata: params.metadata }),
+		...(name !== undefined && { name }),
+		...(parentNames !== undefined && { parentNames }),
+		timestamp: timestamp ?? timestampFn(),
+		...(typeof staticData === 'function' ? staticData() : staticData),
+	}
 }
 
 /**
