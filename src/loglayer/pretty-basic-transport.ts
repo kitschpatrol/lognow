@@ -23,6 +23,7 @@ import {
 	pickLogTarget,
 } from '../log'
 import { hasOwnProperties } from './json-shared'
+import { getTimestamp, timestampToDate } from './timestamp'
 
 // Dance to make the config interface convertible to a type
 // eslint-disable-next-line ts/consistent-type-definitions
@@ -119,7 +120,7 @@ export class PrettyBasicTransport extends BaseTransport<ILogBasic> {
 		}
 
 		const localTimeString = this.config.showTime
-			? formatTime(new Date(timestamp ?? Date.now()), this.config.colorize)
+			? formatTime(timestampToDate(timestamp ?? getTimestamp()), this.config.colorize)
 			: undefined
 		const logLevelString = this.config.showLevel
 			? getLogLevelString(params.logLevel, this.config.colorize)

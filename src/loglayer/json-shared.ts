@@ -1,6 +1,7 @@
 import type { LogLayerTransportParams } from '@loglayer/transport'
 import { stringify as safeStableStringify } from '@kitschpatrol/safe-stable-stringify'
 import { serializeError } from 'serialize-error'
+import { getTimestamp } from './timestamp'
 
 /**
  * Check if object has a property
@@ -32,7 +33,7 @@ export function paramsToLogEntry(
 	params: LogLayerTransportParams,
 	options: ParamsToJsonStringOptions = {},
 ): Record<string, unknown> {
-	const { staticData, timestampFn = () => new Date().toISOString() } = options
+	const { staticData, timestampFn = getTimestamp } = options
 
 	const { name, parentNames, timestamp, ...restOfContext } = (params.context ?? {}) as {
 		name?: string | undefined

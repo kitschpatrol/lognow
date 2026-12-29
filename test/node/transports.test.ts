@@ -88,6 +88,17 @@ describe('PrettyBasicTransport', () => {
 		expect(output[0]).not.toMatch(TIMESTAMP_REGEX)
 	})
 
+	it('should show the time of the log entry instead of the current time', () => {
+		const write = vi.fn<(chunk: string) => void>()
+		new PrettyBasicTransport({ colorize: false, logger: { write } }).shipToLogger({
+			context: { timestamp: new Date(2020, 0, 1, 1, 2, 3, 4).toISOString() },
+			logLevel: 'info',
+			messages: ['Forwarded'],
+		})
+
+		expect(write).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('01:02:03.004'))
+	})
+
 	it('should respect showLevel option', () => {
 		const output: string[] = []
 		const mockStream = {

@@ -16,6 +16,7 @@ import type { PrettyBasicTransportConfig } from './loglayer/pretty-basic-transpo
 import { HierarchicalContextManager } from './loglayer/hierarchical-context-manager'
 import { JsonBasicTransport } from './loglayer/json-basic-transport'
 import { PrettyBasicTransport } from './loglayer/pretty-basic-transport'
+import { getTimestamp } from './loglayer/timestamp'
 
 // eslint-disable-next-line unicorn/prefer-export-from
 export type { ILogLayer }
@@ -244,7 +245,7 @@ export function createLogger(optionsOrName?: LogOptions | string): ILogLayer {
 	// Lazy context values resolve on every log call, so all transports (and the
 	// main process, for forwarded renderer logs) share one call-time timestamp
 	logLayer.withContext({
-		timestamp: lazy(() => new Date().toISOString()),
+		timestamp: lazy(getTimestamp),
 	})
 
 	if (resolvedOptions.name !== undefined && resolvedOptions.name.length > 0) {
