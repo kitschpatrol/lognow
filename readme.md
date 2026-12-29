@@ -4,11 +4,12 @@
 
 <!-- /title -->
 
-<!-- badges -->
+<!-- badges({ npmDownloads: true }) -->
 
 [![NPM Package lognow](https://img.shields.io/npm/v/lognow.svg)](https://www.npmjs.com/package/lognow)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/mit)
 [![CI](https://github.com/kitschpatrol/lognow/actions/workflows/ci.yml/badge.svg)](https://github.com/kitschpatrol/lognow/actions/workflows/ci.yml)
+[![NPM Downloads lognow](https://img.shields.io/npm/dm/lognow)](https://www.npmjs.com/package/lognow)
 
 <!-- /badges -->
 
@@ -47,7 +48,7 @@ For the remaining 1% of my logging needs, it makes more sense to just work with 
 
 ### Dependencies
 
-- [Node.js](https://nodejs.org/) 20.19.0 or newer (specifically `^20.19.0 || ^22.0.0 || ^24.0.0 || >=26.0.0`)
+- [Node.js](https://nodejs.org/) 22.12.0 or newer (specifically `^22.12.0 || ^24.0.0 || >=26.0.0`)
 
 <!-- /dependencies -->
 

@@ -187,7 +187,6 @@ overrides:
   eslint-plugin-jsx-a11y@6>eslint:peer: ^10.0.0
   normalize-package-data: ^8.0.0
   unified-engine@11>glob@10: ^15.0.0
-  vitest@5>@types/node:peer: ^20.19.0 || ^22.0.0 || >=24.0.0
 
 importers:
 
@@ -209,8 +208,8 @@ importers:
         specifier: ^3.3.0
         version: 3.3.0
       '@types/node':
-        specifier: ~20.19.43
-        version: 20.19.43
+        specifier: ~22.12.0
+        version: 22.12.0
       defu:
         specifier: ^6.1.7
         version: 6.1.7
@@ -247,13 +246,13 @@ importers:
         version: 0.11.0(bumpp@12.3.0)(electron@39.8.10(supports-color@9.4.0))
       '@kitschpatrol/shared-config':
         specifier: ^8.16.0
-        version: 8.16.0(@pnpm/logger@1100.0.0)(@types/estree@1.0.11)(@types/node@20.19.43)(@types/unist@3.0.3)(@typescript-eslint/utils@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(electron@39.8.10(supports-color@9.4.0))(jiti@2.7.0)(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(postcss-html@2.0.1(postcss@8.5.35))(remark-parse@11.0.0(supports-color@9.4.0))(stylelint-order@9.0.0(stylelint@18.3.0))(supports-color@9.4.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vitest@5.1.2)
+        version: 8.16.0(@pnpm/logger@1100.0.0)(@types/estree@1.0.11)(@types/node@22.12.0)(@types/unist@3.0.3)(@typescript-eslint/utils@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(electron@39.8.10(supports-color@9.4.0))(jiti@2.7.0)(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(postcss-html@2.0.1(postcss@8.5.35))(remark-parse@11.0.0(supports-color@9.4.0))(stylelint-order@9.0.0(stylelint@18.3.0))(supports-color@9.4.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vitest@5.1.2)
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1
       '@vitest/browser-playwright':
         specifier: ^5.1.2
-        version: 5.1.2(playwright@1.66.1)(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+        version: 5.1.2(playwright@1.66.1)(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
       bumpp:
         specifier: ^12.3.0
         version: 12.3.0
@@ -274,7 +273,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@20.19.43)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.1.2(@types/node@22.12.0)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))
 
 packages:
 
@@ -2010,8 +2009,8 @@ packages:
   '@types/node@20.19.43':
     resolution: {integrity: sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==}
 
-  '@types/node@22.20.8':
-    resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
+  '@types/node@22.12.0':
+    resolution: {integrity: sha512-Fll2FZ1riMjNmlmJOdAyY5pUbkftXslB5DgEzlIuNaiWhXd00FhWxVC/r4yV/4wBb9JfImTu+jiSvXTkJ7F/gA==}
 
   '@types/node@24.13.6':
     resolution: {integrity: sha512-SGrw/h3KPFshy3OE6ZL53LMBG5vGQQ8/gIpiqz/kRZhPJ7HgwCEs8LBuNtWLa8dvGZVpSF7+Bf+c11HUrCb/yg==}
@@ -5943,6 +5942,9 @@ packages:
   unconfig@7.5.0:
     resolution: {integrity: sha512-oi8Qy2JV4D3UQ0PsopR28CzdQ3S/5A1zwsUwp/rosSbfhJ5z7b90bIyTwi/F7hCLD4SGcZVjDzd4XoUQcEanvA==}
 
+  undici-types@6.20.0:
+    resolution: {integrity: sha512-Ny6QZ2Nju20vw1SRHe3d9jVu6gJ+4e3+MMpqu7pqE5HT6WsTSlce++GQmK5UXS8mzV8DSYHrQH+Xrf2jVcuKNg==}
+
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
@@ -6130,7 +6132,7 @@ packages:
     peerDependencies:
       '@edge-runtime/vm': '*'
       '@opentelemetry/api': ^1.9.0
-      '@types/node': ^20.19.0 || ^22.0.0 || >=24.0.0
+      '@types/node': ^22.0.0 || >=24.0.0
       '@vitest/browser-playwright': 5.1.2
       '@vitest/browser-preview': 5.1.2
       '@vitest/browser-webdriverio': ^5.0.0-beta.5 || >=5.0.0
@@ -7080,13 +7082,13 @@ snapshots:
     transitivePeerDependencies:
       - electron
 
-  '@kitschpatrol/cspell-config@8.16.0(@types/node@20.19.43)(typescript@6.0.3)':
+  '@kitschpatrol/cspell-config@8.16.0(@types/node@22.12.0)(typescript@6.0.3)':
     dependencies:
       '@cspell/cspell-types': 10.7.0
       '@pinojs/json-colorizer': 4.0.0
       case-police: 2.2.1
       cosmiconfig: 10.0.1
-      cosmiconfig-typescript-loader: 6.3.0(@types/node@20.19.43)(cosmiconfig@10.0.1)(typescript@6.0.3)
+      cosmiconfig-typescript-loader: 6.3.0(@types/node@22.12.0)(cosmiconfig@10.0.1)(typescript@6.0.3)
       cspell: 10.7.0
       cspell-config-lib: 10.7.0
       cspell-lib: 10.7.0
@@ -7106,7 +7108,7 @@ snapshots:
       - '@types/node'
       - typescript
 
-  '@kitschpatrol/eslint-config@8.16.0(@types/estree@1.0.11)(@types/node@20.19.43)(@typescript-eslint/utils@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(jiti@2.7.0)(supports-color@9.4.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vitest@5.1.2)':
+  '@kitschpatrol/eslint-config@8.16.0(@types/estree@1.0.11)(@types/node@22.12.0)(@typescript-eslint/utils@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(jiti@2.7.0)(supports-color@9.4.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vitest@5.1.2)':
     dependencies:
       '@e18e/eslint-plugin': 0.8.1(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))
       '@eslint-community/eslint-plugin-eslint-comments': 4.8.1(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))
@@ -7120,7 +7122,7 @@ snapshots:
       '@vitest/eslint-plugin': 1.6.30(@typescript-eslint/eslint-plugin@8.79.0(@typescript-eslint/parser@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)(vitest@5.1.2)
       astro-eslint-parser: 3.2.0(supports-color@9.4.0)
       cosmiconfig: 10.0.1
-      cosmiconfig-typescript-loader: 6.3.0(@types/node@20.19.43)(cosmiconfig@10.0.1)(typescript@6.0.3)
+      cosmiconfig-typescript-loader: 6.3.0(@types/node@22.12.0)(cosmiconfig@10.0.1)(typescript@6.0.3)
       decircular: 1.0.0
       deepmerge: 4.3.1
       eslint: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
@@ -7182,11 +7184,11 @@ snapshots:
       - typescript-eslint
       - vitest
 
-  '@kitschpatrol/knip-config@8.16.0(@types/node@20.19.43)(typescript@6.0.3)':
+  '@kitschpatrol/knip-config@8.16.0(@types/node@22.12.0)(typescript@6.0.3)':
     dependencies:
       '@pinojs/json-colorizer': 4.0.0
       cosmiconfig: 10.0.1
-      cosmiconfig-typescript-loader: 6.3.0(@types/node@20.19.43)(cosmiconfig@10.0.1)(typescript@6.0.3)
+      cosmiconfig-typescript-loader: 6.3.0(@types/node@22.12.0)(cosmiconfig@10.0.1)(typescript@6.0.3)
       decircular: 1.0.0
       deepmerge: 4.3.1
       deepmerge-ts: 9.0.0
@@ -7204,11 +7206,11 @@ snapshots:
       - '@types/node'
       - typescript
 
-  '@kitschpatrol/mdat-config@8.16.0(@types/node@20.19.43)(electron@39.8.10(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)':
+  '@kitschpatrol/mdat-config@8.16.0(@types/node@22.12.0)(electron@39.8.10(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)':
     dependencies:
       '@pinojs/json-colorizer': 4.0.0
       cosmiconfig: 10.0.1
-      cosmiconfig-typescript-loader: 6.3.0(@types/node@20.19.43)(cosmiconfig@10.0.1)(typescript@6.0.3)
+      cosmiconfig-typescript-loader: 6.3.0(@types/node@22.12.0)(cosmiconfig@10.0.1)(typescript@6.0.3)
       decircular: 1.0.0
       deepmerge: 4.3.1
       execa: 10.2.1
@@ -7216,7 +7218,7 @@ snapshots:
       fs-extra: 11.4.1
       json-stringify-pretty-compact: 4.0.0
       jsonc-parser: 3.3.1
-      mdat: 3.8.0(@types/node@20.19.43)(electron@39.8.10(supports-color@9.4.0))(prettier@3.10.3)(supports-color@9.4.0)(typescript@6.0.3)
+      mdat: 3.8.0(@types/node@22.12.0)(electron@39.8.10(supports-color@9.4.0))(prettier@3.10.3)(supports-color@9.4.0)(typescript@6.0.3)
       package-up: 5.0.0
       picocolors: 1.1.1
       prettier: 3.10.3
@@ -7229,14 +7231,14 @@ snapshots:
 
   '@kitschpatrol/node-inspect-extracted@3.3.6-fork.1': {}
 
-  '@kitschpatrol/prettier-config@8.16.0(@types/node@20.19.43)(supports-color@9.4.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)':
+  '@kitschpatrol/prettier-config@8.16.0(@types/node@22.12.0)(supports-color@9.4.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)':
     dependencies:
       '@pinojs/json-colorizer': 4.0.0
       '@prettier/plugin-php': 0.26.0(prettier@3.10.3)
       '@prettier/plugin-ruby': 4.0.4(prettier@3.10.3)
       '@prettier/plugin-xml': 3.4.2(prettier@3.10.3)
       cosmiconfig: 10.0.1
-      cosmiconfig-typescript-loader: 6.3.0(@types/node@20.19.43)(cosmiconfig@10.0.1)(typescript@6.0.3)
+      cosmiconfig-typescript-loader: 6.3.0(@types/node@22.12.0)(cosmiconfig@10.0.1)(typescript@6.0.3)
       decircular: 1.0.0
       deepmerge: 4.3.1
       deepmerge-ts: 9.0.0
@@ -7276,12 +7278,12 @@ snapshots:
       - svelte
       - typescript
 
-  '@kitschpatrol/remark-config@8.16.0(@types/node@20.19.43)(@types/unist@3.0.3)(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)':
+  '@kitschpatrol/remark-config@8.16.0(@types/node@22.12.0)(@types/unist@3.0.3)(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)':
     dependencies:
       '@pinojs/json-colorizer': 4.0.0
       '@types/mdast': 4.0.4
       cosmiconfig: 10.0.1
-      cosmiconfig-typescript-loader: 6.3.0(@types/node@20.19.43)(cosmiconfig@10.0.1)(typescript@6.0.3)
+      cosmiconfig-typescript-loader: 6.3.0(@types/node@22.12.0)(cosmiconfig@10.0.1)(typescript@6.0.3)
       decircular: 1.0.0
       deepmerge: 4.3.1
       execa: 10.2.1
@@ -7344,12 +7346,12 @@ snapshots:
       - supports-color
       - typescript
 
-  '@kitschpatrol/repo-config@8.16.0(@pnpm/logger@1100.0.0)(@types/node@20.19.43)(typescript@6.0.3)':
+  '@kitschpatrol/repo-config@8.16.0(@pnpm/logger@1100.0.0)(@types/node@22.12.0)(typescript@6.0.3)':
     dependencies:
       '@pinojs/json-colorizer': 4.0.0
       '@pnpm/lockfile.fs': 1100.2.20(@pnpm/logger@1100.0.0)
       cosmiconfig: 10.0.1
-      cosmiconfig-typescript-loader: 6.3.0(@types/node@20.19.43)(cosmiconfig@10.0.1)(typescript@6.0.3)
+      cosmiconfig-typescript-loader: 6.3.0(@types/node@22.12.0)(cosmiconfig@10.0.1)(typescript@6.0.3)
       decircular: 1.0.0
       deepmerge: 4.3.1
       execa: 10.2.1
@@ -7370,21 +7372,21 @@ snapshots:
 
   '@kitschpatrol/safe-stable-stringify@3.0.1-fork.1': {}
 
-  '@kitschpatrol/shared-config@8.16.0(@pnpm/logger@1100.0.0)(@types/estree@1.0.11)(@types/node@20.19.43)(@types/unist@3.0.3)(@typescript-eslint/utils@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(electron@39.8.10(supports-color@9.4.0))(jiti@2.7.0)(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(postcss-html@2.0.1(postcss@8.5.35))(remark-parse@11.0.0(supports-color@9.4.0))(stylelint-order@9.0.0(stylelint@18.3.0))(supports-color@9.4.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vitest@5.1.2)':
+  '@kitschpatrol/shared-config@8.16.0(@pnpm/logger@1100.0.0)(@types/estree@1.0.11)(@types/node@22.12.0)(@types/unist@3.0.3)(@typescript-eslint/utils@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(electron@39.8.10(supports-color@9.4.0))(jiti@2.7.0)(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(postcss-html@2.0.1(postcss@8.5.35))(remark-parse@11.0.0(supports-color@9.4.0))(stylelint-order@9.0.0(stylelint@18.3.0))(supports-color@9.4.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vitest@5.1.2)':
     dependencies:
-      '@kitschpatrol/cspell-config': 8.16.0(@types/node@20.19.43)(typescript@6.0.3)
-      '@kitschpatrol/eslint-config': 8.16.0(@types/estree@1.0.11)(@types/node@20.19.43)(@typescript-eslint/utils@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(jiti@2.7.0)(supports-color@9.4.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vitest@5.1.2)
-      '@kitschpatrol/knip-config': 8.16.0(@types/node@20.19.43)(typescript@6.0.3)
-      '@kitschpatrol/mdat-config': 8.16.0(@types/node@20.19.43)(electron@39.8.10(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
-      '@kitschpatrol/prettier-config': 8.16.0(@types/node@20.19.43)(supports-color@9.4.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)
-      '@kitschpatrol/remark-config': 8.16.0(@types/node@20.19.43)(@types/unist@3.0.3)(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
-      '@kitschpatrol/repo-config': 8.16.0(@pnpm/logger@1100.0.0)(@types/node@20.19.43)(typescript@6.0.3)
-      '@kitschpatrol/stylelint-config': 8.16.0(@types/node@20.19.43)(postcss-html@2.0.1(postcss@8.5.35))(stylelint-order@9.0.0(stylelint@18.3.0))(typescript@6.0.3)
-      '@kitschpatrol/typescript-config': 8.16.0(@types/node@20.19.43)(typescript@6.0.3)
+      '@kitschpatrol/cspell-config': 8.16.0(@types/node@22.12.0)(typescript@6.0.3)
+      '@kitschpatrol/eslint-config': 8.16.0(@types/estree@1.0.11)(@types/node@22.12.0)(@typescript-eslint/utils@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(jiti@2.7.0)(supports-color@9.4.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vitest@5.1.2)
+      '@kitschpatrol/knip-config': 8.16.0(@types/node@22.12.0)(typescript@6.0.3)
+      '@kitschpatrol/mdat-config': 8.16.0(@types/node@22.12.0)(electron@39.8.10(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
+      '@kitschpatrol/prettier-config': 8.16.0(@types/node@22.12.0)(supports-color@9.4.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)
+      '@kitschpatrol/remark-config': 8.16.0(@types/node@22.12.0)(@types/unist@3.0.3)(mdast-util-from-markdown@2.1.0(supports-color@9.4.0))(mdast-util-mdx@3.0.0(supports-color@9.4.0))(micromark-util-types@2.0.3)(remark-parse@11.0.0(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
+      '@kitschpatrol/repo-config': 8.16.0(@pnpm/logger@1100.0.0)(@types/node@22.12.0)(typescript@6.0.3)
+      '@kitschpatrol/stylelint-config': 8.16.0(@types/node@22.12.0)(postcss-html@2.0.1(postcss@8.5.35))(stylelint-order@9.0.0(stylelint@18.3.0))(typescript@6.0.3)
+      '@kitschpatrol/typescript-config': 8.16.0(@types/node@22.12.0)(typescript@6.0.3)
       '@pinojs/json-colorizer': 4.0.0
       '@pnpm/lockfile.fs': 1100.2.20(@pnpm/logger@1100.0.0)
       cosmiconfig: 10.0.1
-      cosmiconfig-typescript-loader: 6.3.0(@types/node@20.19.43)(cosmiconfig@10.0.1)(typescript@6.0.3)
+      cosmiconfig-typescript-loader: 6.3.0(@types/node@22.12.0)(cosmiconfig@10.0.1)(typescript@6.0.3)
       cspell: 10.7.0
       cspell-config-lib: 10.7.0
       cspell-lib: 10.7.0
@@ -7398,7 +7400,7 @@ snapshots:
       json-stringify-pretty-compact: 4.0.0
       jsonc-parser: 3.3.1
       magicast: 0.6.1
-      mdat: 3.8.0(@types/node@20.19.43)(electron@39.8.10(supports-color@9.4.0))(prettier@3.10.3)(supports-color@9.4.0)(typescript@6.0.3)
+      mdat: 3.8.0(@types/node@22.12.0)(electron@39.8.10(supports-color@9.4.0))(prettier@3.10.3)(supports-color@9.4.0)(typescript@6.0.3)
       package-up: 5.0.0
       picocolors: 1.1.1
       prettier: 3.10.3
@@ -7448,11 +7450,11 @@ snapshots:
       - typescript-eslint
       - vitest
 
-  '@kitschpatrol/stylelint-config@8.16.0(@types/node@20.19.43)(postcss-html@2.0.1(postcss@8.5.35))(stylelint-order@9.0.0(stylelint@18.3.0))(typescript@6.0.3)':
+  '@kitschpatrol/stylelint-config@8.16.0(@types/node@22.12.0)(postcss-html@2.0.1(postcss@8.5.35))(stylelint-order@9.0.0(stylelint@18.3.0))(typescript@6.0.3)':
     dependencies:
       '@pinojs/json-colorizer': 4.0.0
       cosmiconfig: 10.0.1
-      cosmiconfig-typescript-loader: 6.3.0(@types/node@20.19.43)(cosmiconfig@10.0.1)(typescript@6.0.3)
+      cosmiconfig-typescript-loader: 6.3.0(@types/node@22.12.0)(cosmiconfig@10.0.1)(typescript@6.0.3)
       decircular: 1.0.0
       deepmerge: 4.3.1
       execa: 10.2.1
@@ -7522,11 +7524,11 @@ snapshots:
       '@kitschpatrol/tokei-win32-ia32-msvc': 2.1.0
       '@kitschpatrol/tokei-win32-x64-msvc': 2.1.0
 
-  '@kitschpatrol/typescript-config@8.16.0(@types/node@20.19.43)(typescript@6.0.3)':
+  '@kitschpatrol/typescript-config@8.16.0(@types/node@22.12.0)(typescript@6.0.3)':
     dependencies:
       '@pinojs/json-colorizer': 4.0.0
       cosmiconfig: 10.0.1
-      cosmiconfig-typescript-loader: 6.3.0(@types/node@20.19.43)(cosmiconfig@10.0.1)(typescript@6.0.3)
+      cosmiconfig-typescript-loader: 6.3.0(@types/node@22.12.0)(cosmiconfig@10.0.1)(typescript@6.0.3)
       decircular: 1.0.0
       deepmerge: 4.3.1
       execa: 10.2.1
@@ -8262,7 +8264,7 @@ snapshots:
     dependencies:
       '@types/http-cache-semantics': 4.2.0
       '@types/keyv': 3.1.4
-      '@types/node': 20.19.43
+      '@types/node': 22.12.0
       '@types/responselike': 1.0.3
 
   '@types/chai@5.2.3':
@@ -8298,7 +8300,7 @@ snapshots:
 
   '@types/keyv@3.1.4':
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 22.12.0
 
   '@types/mdast@4.0.4':
     dependencies:
@@ -8310,9 +8312,9 @@ snapshots:
     dependencies:
       undici-types: 6.21.0
 
-  '@types/node@22.20.8':
+  '@types/node@22.12.0':
     dependencies:
-      undici-types: 6.21.0
+      undici-types: 6.20.0
 
   '@types/node@24.13.6':
     dependencies:
@@ -8324,11 +8326,11 @@ snapshots:
 
   '@types/responselike@1.0.3':
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 22.12.0
 
   '@types/ssri@7.1.5':
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 22.12.0
 
   '@types/supports-color@8.1.3': {}
 
@@ -8346,7 +8348,7 @@ snapshots:
 
   '@types/yauzl@2.10.3':
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 22.12.0
     optional: true
 
   '@typescript-eslint/eslint-plugin@8.79.0(@typescript-eslint/parser@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)':
@@ -8511,30 +8513,30 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.13.0':
     optional: true
 
-  '@vitest/browser-playwright@5.1.2(playwright@1.66.1)(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
+  '@vitest/browser-playwright@5.1.2(playwright@1.66.1)(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
-      '@vitest/browser': 5.1.2(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
-      '@vitest/mocker': 5.1.2(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))
+      '@vitest/browser': 5.1.2(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      '@vitest/mocker': 5.1.2(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))
       playwright: 1.66.1
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@types/node@20.19.43)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@22.12.0)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - bufferutil
       - msw
       - utf-8-validate
       - vite
 
-  '@vitest/browser@5.1.2(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
+  '@vitest/browser@5.1.2(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@blazediff/core': 1.10.0
-      '@vitest/mocker': 5.1.2(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))
       '@vitest/ui': 5.1.2(vitest@5.1.2)
       '@vitest/utils': 5.1.2
       magic-string: 1.5.3
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@types/node@20.19.43)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@22.12.0)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))
       ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
@@ -8550,20 +8552,20 @@ snapshots:
     optionalDependencies:
       '@typescript-eslint/eslint-plugin': 8.79.0(@typescript-eslint/parser@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
       typescript: 6.0.3
-      vitest: 5.1.2(@types/node@20.19.43)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@22.12.0)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
       - tsrs
 
-  '@vitest/mocker@5.1.2(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))':
+  '@vitest/mocker@5.1.2(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.5.3
     optionalDependencies:
-      vite: 8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1)
 
   '@vitest/pretty-format@5.1.2':
     dependencies:
@@ -8579,7 +8581,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@types/node@20.19.43)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@22.12.0)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))
 
   '@vitest/utils@5.1.2':
     dependencies:
@@ -8966,9 +8968,9 @@ snapshots:
     dependencies:
       browserslist: 4.30.0
 
-  cosmiconfig-typescript-loader@6.3.0(@types/node@20.19.43)(cosmiconfig@10.0.1)(typescript@6.0.3):
+  cosmiconfig-typescript-loader@6.3.0(@types/node@22.12.0)(cosmiconfig@10.0.1)(typescript@6.0.3):
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 22.12.0
       cosmiconfig: 10.0.1
       jiti: 2.6.1
       typescript: 6.0.3
@@ -9207,7 +9209,7 @@ snapshots:
   electron@39.8.10(supports-color@9.4.0):
     dependencies:
       '@electron/get': 2.0.3(supports-color@9.4.0)
-      '@types/node': 22.20.8
+      '@types/node': 22.12.0
       extract-zip: 2.0.1(supports-color@9.4.0)
     transitivePeerDependencies:
       - supports-color
@@ -11066,11 +11068,11 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit: 5.2.0
 
-  mdat@3.8.0(@types/node@20.19.43)(electron@39.8.10(supports-color@9.4.0))(prettier@3.10.3)(supports-color@9.4.0)(typescript@6.0.3):
+  mdat@3.8.0(@types/node@22.12.0)(electron@39.8.10(supports-color@9.4.0))(prettier@3.10.3)(supports-color@9.4.0)(typescript@6.0.3):
     dependencies:
       '@clack/prompts': 1.9.1
       cosmiconfig: 10.0.1
-      cosmiconfig-typescript-loader: 6.3.0(@types/node@20.19.43)(cosmiconfig@10.0.1)(typescript@6.0.3)
+      cosmiconfig-typescript-loader: 6.3.0(@types/node@22.12.0)(cosmiconfig@10.0.1)(typescript@6.0.3)
       deepmerge-ts: 8.0.3
       globby: 16.2.4
       gray-matter-es: 0.2.1
@@ -13175,6 +13177,8 @@ snapshots:
       quansync: 1.0.0
       unconfig-core: 7.5.0
 
+  undici-types@6.20.0: {}
+
   undici-types@6.21.0: {}
 
   undici-types@7.18.2: {}
@@ -13189,7 +13193,7 @@ snapshots:
     dependencies:
       '@types/debug': 4.1.13
       '@types/is-empty': 1.2.3
-      '@types/node': 20.19.43
+      '@types/node': 22.12.0
       '@types/unist': 3.0.3
       debug: 4.4.3(supports-color@9.4.0)
       extend: 3.0.2
@@ -13214,7 +13218,7 @@ snapshots:
     dependencies:
       '@types/debug': 4.1.13
       '@types/is-empty': 1.2.3
-      '@types/node': 20.19.43
+      '@types/node': 22.12.0
       '@types/unist': 3.0.3
       debug: 4.4.3(supports-color@9.4.0)
       extend: 3.0.2
@@ -13400,7 +13404,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1):
+  vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -13408,16 +13412,16 @@ snapshots:
       rolldown: 1.6.0
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 20.19.43
+      '@types/node': 22.12.0
       fsevents: 2.3.3
       jiti: 2.7.0
       napi-windows-process-start-time: 0.1.0
       yaml: 2.9.1
 
-  vitest@5.1.2(@types/node@20.19.43)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1)):
+  vitest@5.1.2(@types/node@22.12.0)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -13428,11 +13432,11 @@ snapshots:
       tinybench: 6.2.6
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
-      vite: 8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
-      '@types/node': 20.19.43
-      '@vitest/browser-playwright': 5.1.2(playwright@1.66.1)(vite@8.4.6(@types/node@20.19.43)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      '@types/node': 22.12.0
+      '@vitest/browser-playwright': 5.1.2(playwright@1.66.1)(vite@8.4.6(@types/node@22.12.0)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
       '@vitest/ui': 5.1.2(vitest@5.1.2)
     transitivePeerDependencies:
       - msw

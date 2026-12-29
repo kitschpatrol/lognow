@@ -37,8 +37,6 @@ overrides:
   normalize-package-data: ^8.0.0
   # unified-engine 11 uses hasMagic() and the promise returned by glob(). Remove when v11 leaves the tree.
   'unified-engine@11>glob@10': ^15.0.0
-  # @types/node matches the oldest supported consumer Node.js. Remove once that is 22 or later.
-  'vitest@5>@types/node:peer': ^20.19.0 || ^22.0.0 || >=24.0.0
 permissions:
   '@kitschpatrol/shared-config':
     skills: true
