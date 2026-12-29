@@ -3,6 +3,7 @@
  */
 
 import type { Mock } from 'vitest'
+import { PassThrough } from 'node:stream'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ILogBasic } from '../../src/node/index.js'
 import {
@@ -316,6 +317,16 @@ describe('injectionHelper', () => {
 	it('should reject a value that is neither a logger nor a log target', () => {
 		const notATarget = { log: vi.fn() } as unknown as ILogBasic
 		expect(() => injectionHelper(notATarget)).toThrow(TypeError)
+	})
+
+	it('should accept a Node.js writable stream', () => {
+		const prettyStream = new PassThrough()
+		injectionHelper(prettyStream).info('to stream')
+		expect(String(prettyStream.read())).toContain('to stream')
+
+		const jsonStream = new PassThrough()
+		createLogger({ logJsonToConsole: jsonStream, logToConsole: false }).info('to stream')
+		expect(String(jsonStream.read())).toContain('"messages":["to stream"]')
 	})
 
 	it('should wrap process.stdout', () => {

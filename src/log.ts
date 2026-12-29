@@ -31,7 +31,11 @@ type ConsoleLike = {
 }
 
 type StreamLike = {
-	write(data: string | Uint8Array): Promise<void> | void
+	/**
+	 * The return value is ignored. Node.js streams return a boolean, and web
+	 * writers a promise.
+	 */
+	write(data: string | Uint8Array): unknown
 }
 /* eslint-enable ts/method-signature-style */
 
