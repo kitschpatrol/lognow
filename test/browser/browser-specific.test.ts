@@ -321,9 +321,22 @@ describe('browser-specific: terminal width', () => {
 })
 
 describe('browser-specific: environment variables', () => {
-	it('should handle absence of process.env', () => {
-		const logger = createLogger({ name: 'no-env' })
-		expect(logger).toBeDefined()
+	it.each([
+		{ description: 'process is missing', shim: undefined },
+		{ description: 'process is empty', shim: {} },
+		{ description: 'process.env is undefined', shim: { env: undefined } },
+		{ description: 'process.env is empty', shim: { env: {} } },
+	])('should log if $description', ({ shim }) => {
+		const mockConsole = { debug: vi.fn(), error: vi.fn(), info: vi.fn(), warn: vi.fn() }
+		vi.stubGlobal('process', shim)
+
+		try {
+			createLogger({ logToConsole: mockConsole, name: 'no-env' }).info('Hello')
+		} finally {
+			vi.unstubAllGlobals()
+		}
+
+		expect(stripDynamic(getCallString(mockConsole.info))).toBe('TIME INFO  [no-env] Hello')
 	})
 
 	it('should not fail on color env checks', () => {

@@ -544,15 +544,22 @@ export function defaultInspector(object: unknown): string {
 	}
 }
 
-function isEnvDefined(value: string): boolean {
-	/* eslint-disable unicorn/prefer-global-this -- Checks for a bundler-injected `window.process` shim specifically */
+/**
+ * Get an environment variable. In browsers, `process` can be missing or be a
+ * partial shim from a bundler, possibly without `env`.
+ */
+function getEnv(name: string): string | undefined {
+	/* eslint-disable unicorn/prefer-global-this, ts/no-unnecessary-condition -- Checks for bundler-injected shims specifically */
 	return typeof process === 'undefined'
-		? typeof window !== 'undefined' &&
-				'process' in window &&
-				'env' in window.process &&
-				window.process.env[value] !== undefined
-		: process.env[value] !== undefined
-	/* eslint-enable unicorn/prefer-global-this */
+		? typeof window !== 'undefined' && 'process' in window
+			? window.process?.env?.[name]
+			: undefined
+		: process.env?.[name]
+	/* eslint-enable unicorn/prefer-global-this, ts/no-unnecessary-condition */
+}
+
+function isEnvDefined(name: string): boolean {
+	return getEnv(name) !== undefined
 }
 
 /**
@@ -574,7 +581,7 @@ export function isForceColorSet(): boolean {
  * Windows and in CI.
  */
 function isDumbTerminal(): boolean {
-	return typeof process !== 'undefined' && process.env.TERM === 'dumb'
+	return getEnv('TERM') === 'dumb'
 }
 
 /**
