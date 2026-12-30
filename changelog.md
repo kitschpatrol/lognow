@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [0.9.1] - 2026-12-29
+
+### Changed
+
+- Color and wrap pretty Node.js logs by default only when the output goes to a terminal. Custom streams need `isTTY: true`, and console targets require both `stdout` and `stderr` to be terminals.
+- Skip message wrapping when `getTerminalWidth()` returns `Infinity`, the new default for files, pipes, and other non-terminal output. Large objects still span multiple lines at up to 120 columns.
+
+### Fixed
+
+- Apply color settings consistently across entire pretty log entries, including objects, when using `TERM=dumb`, `--no-color`, or both `FORCE_COLOR` and `NO_COLOR`.
+- Fall back to 80 columns when a terminal reports a width of zero to avoid wrapping every word onto its own line.
+- Preserve the `logToConsole` target and its configuration when passed to `setDefaultLogOptions()` in separate calls, in either order.
+- Keep `logJsonToConsole` output valid JSON when `FORCE_COLOR` is set by applying it only when `pretty` or `colorize` is enabled.
+- Keep JSON trace logs valid on Node.js console targets by sending them through `debug()` to `stdout`, avoiding the prefix and stack trace that `trace()` writes to `stderr`. Browser consoles still use `trace()`.
+- Prevent logger creation from throwing in browsers when a bundler provides a partial `process` object without `process.env`.
+- Prevent raw ANSI color codes from appearing in Safari, Firefox, and other non-Chromium browser consoles, including web workers and pages with a bundler-provided `process` object. Console output under jsdom is now plain too.
+
+### Documentation
+
+- Document the color and wrapping defaults for `logToConsole`, how to override them with `colorize` and `getTerminalWidth()`, and when `FORCE_COLOR=1` enables colors in CI and JSON console output.
+
+### Maintenance
+
+- Expand Node.js and browser regression tests for terminal detection, worker threads, color overrides, wrapping, browser environment shims, and JSON console output. Keep colors enabled in the pretty transport benchmark.
+- Override `minimatch` to `^11.0.8` for `@npmcli/map-workspaces` and `domutils` to `^4.1.0` for `htmlparser2` 9 and 10 to address security advisories in development tooling.
+
 ## [0.9.0] - 2026-12-29
 
 ### Changed
@@ -461,3 +487,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [0.8.9]: https://github.com/kitschpatrol/lognow/compare/v0.8.8...v0.8.9
 [0.8.10]: https://github.com/kitschpatrol/lognow/compare/v0.8.9...v0.8.10
 [0.9.0]: https://github.com/kitschpatrol/lognow/compare/v0.8.10...v0.9.0
+[0.9.1]: https://github.com/kitschpatrol/lognow/compare/v0.9.0...v0.9.1
