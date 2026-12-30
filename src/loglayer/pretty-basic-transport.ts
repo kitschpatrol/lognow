@@ -10,10 +10,7 @@ import { defu } from 'defu'
 // Pinned to 0.2.2: version 0.2.4 creates an `Intl.Segmenter` on import, which
 // adds about 7 ms to startup, and only uses it for wrapping modes we don't use.
 import { wrapAnsi } from 'fast-wrap-ansi'
-// Tinyrainbow auto-enables in Chrome consoles, which render ANSI colors
-// natively. Don't switch to per-target console styling (e.g. xpl/ansicolor's
-// asChromeConsoleLogArguments) — it had bugs in Safari.
-import c from 'tinyrainbow'
+import { createColors } from 'tinyrainbow'
 import type { ILogBasic, LogBasicTypedTarget } from '../log'
 import {
 	createLogBasicTypedTarget,
@@ -28,7 +25,18 @@ import { getTimestamp, timestampToDate } from './timestamp'
 // Dance to make the config interface convertible to a type
 // eslint-disable-next-line ts/consistent-type-definitions
 interface PrettyBasicTransportConfigInterface extends Partial<LogLayerTransportConfig<ILogBasic>> {
+	/**
+	 * Color the output. By default, this is on in terminals and browser consoles
+	 * that support it, like Chrome's, and off if the output goes to a file or
+	 * another program. The `NO_COLOR` and `FORCE_COLOR` environment variables
+	 * take precedence.
+	 */
 	colorize?: boolean
+	/**
+	 * Get the number of columns to wrap messages at, up to 120. Return `Infinity`
+	 * to turn off wrapping, which is the default if the output goes to a file or
+	 * another program.
+	 */
 	getTerminalWidth?: () => number
 	inspect?: (object: unknown, options?: InspectOptions) => string
 	showLevel?: boolean
@@ -58,6 +66,13 @@ const PRETTY_BASIC_TRANSPORT_CONFIG_DEFAULTS: Required<PrettyBasicTransportConfi
 }
 
 const MAX_WIDTH = 120
+
+// Tinyrainbow auto-enables in Chrome consoles, which render ANSI colors
+// natively. Don't switch to per-target console styling (e.g. xpl/ansicolor's
+// asChromeConsoleLogArguments) — it had bugs in Safari. Outside of browsers, it
+// must not decide for itself, or it could turn off part of the colors that the
+// `colorize` option turned on.
+const c = createColors({ force: typeof process !== 'undefined' })
 
 /**
  * TK
@@ -130,7 +145,9 @@ export class PrettyBasicTransport extends BaseTransport<ILogBasic> {
 			: undefined
 		const messages = params.messages.length > 0 ? this.styleMessages(params.messages) : undefined
 
-		const maxWidth = Math.min(this.config.getTerminalWidth(), MAX_WIDTH)
+		const terminalWidth = this.config.getTerminalWidth()
+		// Objects are still spread over multiple lines if messages don't wrap
+		const maxWidth = Math.min(terminalWidth, MAX_WIDTH)
 
 		const errorObject =
 			!('error' in params) || params.error === null || params.error === undefined
@@ -155,7 +172,7 @@ export class PrettyBasicTransport extends BaseTransport<ILogBasic> {
 			// wrapping can't occur. ANSI escapes inflate .length but are
 			// zero-width, so if .length <= maxWidth it definitely fits.
 			prefixAndMessages =
-				joined.length <= maxWidth || fitsOnOneLine(joined, maxWidth)
+				terminalWidth === Infinity || joined.length <= maxWidth || fitsOnOneLine(joined, maxWidth)
 					? joined
 					: wrapAnsi(joined, maxWidth)
 		}

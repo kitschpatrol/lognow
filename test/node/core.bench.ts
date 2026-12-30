@@ -129,7 +129,7 @@ describe('transport overhead', () => {
 		},
 	}
 
-	const prettyLogger = createLogger({ logToConsole: { logger: noopStream } })
+	const prettyLogger = createLogger({ logToConsole: { colorize: true, logger: noopStream } })
 	bench('info - pretty transport (noop stream)', () => {
 		prettyLogger.info('hello world')
 	})

@@ -175,24 +175,6 @@ describe('PrettyBasicTransport', () => {
 		expect(output[0]).not.toContain('[]')
 	})
 
-	it('should handle colorize option', () => {
-		const mockWrite = vi.fn()
-		const mockStream = { write: mockWrite }
-
-		const colorTransport = new PrettyBasicTransport({
-			colorize: true,
-			logger: mockStream,
-		})
-
-		const noColorTransport = new PrettyBasicTransport({
-			colorize: false,
-			logger: mockStream,
-		})
-
-		expect(colorTransport).toBeDefined()
-		expect(noColorTransport).toBeDefined()
-	})
-
 	it('should wrap long messages at the terminal width', () => {
 		const lines = getPrettyLines('one two three four five six seven')
 
@@ -227,40 +209,6 @@ describe('PrettyBasicTransport', () => {
 
 	it('should trim every line when only the color codes exceed the terminal width', () => {
 		expect(getPrettyLines(`${red('one  ')}\nthree`)).toEqual([`| ${red('one')}`, 'three'])
-	})
-
-	it('should respect NO_COLOR environment variable', () => {
-		const originalNoColor = process.env.NO_COLOR
-		process.env.NO_COLOR = '1'
-
-		const transport = new PrettyBasicTransport({
-			logger: process.stdout,
-		})
-
-		expect(transport).toBeDefined()
-
-		if (originalNoColor === undefined) {
-			delete process.env.NO_COLOR
-		} else {
-			process.env.NO_COLOR = originalNoColor
-		}
-	})
-
-	it('should respect FORCE_COLOR environment variable', () => {
-		const originalForceColor = process.env.FORCE_COLOR
-		process.env.FORCE_COLOR = '1'
-
-		const transport = new PrettyBasicTransport({
-			logger: process.stdout,
-		})
-
-		expect(transport).toBeDefined()
-
-		if (originalForceColor === undefined) {
-			delete process.env.FORCE_COLOR
-		} else {
-			process.env.FORCE_COLOR = originalForceColor
-		}
 	})
 
 	it('should format different log levels', () => {

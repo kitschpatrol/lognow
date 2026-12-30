@@ -10,6 +10,7 @@ import type { ILogLayer, LogLayerTransport } from 'loglayer'
 import { defu } from 'defu'
 import { lazy, LogLayer, LogLevel, MockLogLayer } from 'loglayer'
 import { serializeError } from 'serialize-error'
+import { isSupported as isColorSupported } from 'tinyrainbow'
 import type { JsonBasicTransportConfig } from './loglayer/json-basic-transport'
 import type { JsonFileTransportConfig } from './loglayer/json-file-transport'
 import type { PrettyBasicTransportConfig } from './loglayer/pretty-basic-transport'
@@ -119,6 +120,11 @@ export type PlatformAdapter = {
 	getName: () => string | undefined
 	getTerminalWidth: () => number
 	inspect: (object: unknown, options?: InspectOptions) => string
+	/**
+	 * Check if a log target's output goes straight to a terminal or a browser
+	 * console, as opposed to a file or another program.
+	 */
+	isInteractive: (target: ILogBasic) => boolean
 	registerRendererLogReceiver?: (logger: ILogLayer) => void
 }
 
@@ -161,6 +167,33 @@ export function getChildLogger<T>(logger: ILogLayer<T>, name?: string): ILogLaye
 }
 
 /**
+ * Create the pretty transport for the `logToConsole` option. By default, it
+ * only colors and wraps its output if the log target is interactive.
+ */
+function createPrettyTransport(
+	option: ILogBasic | PrettyBasicTransportConfig | true,
+): PrettyBasicTransport {
+	const config: PrettyBasicTransportConfig = isILogBasic(option)
+		? { logger: option }
+		: option === true
+			? {}
+			: option
+	const logger = config.logger ?? pickLogTarget()
+	const isInteractive = platformAdapter.isInteractive(logger)
+
+	return new PrettyBasicTransport(
+		defu(
+			{ ...config, logger },
+			{
+				colorize: isInteractive && !isDumbTerminal() && isColorSupported(),
+				getTerminalWidth: isInteractive ? platformAdapter.getTerminalWidth : () => Infinity,
+				inspect: platformAdapter.inspect,
+			},
+		),
+	)
+}
+
+/**
  * Helper function to create a logger with a given options. Or, pass a string
  * argument as a shortcut to setting the logger name.
  */
@@ -180,21 +213,7 @@ export function createLogger(optionsOrName?: LogOptions | string): ILogLayer {
 	const transports: LogLayerTransport[] =
 		resolvedOptions.logToConsole === false
 			? []
-			: [
-					new PrettyBasicTransport(
-						defu(
-							isILogBasic(resolvedOptions.logToConsole)
-								? { logger: resolvedOptions.logToConsole }
-								: typeof resolvedOptions.logToConsole === 'boolean'
-									? { logger: pickLogTarget() }
-									: resolvedOptions.logToConsole,
-							{
-								getTerminalWidth: platformAdapter.getTerminalWidth,
-								inspect: platformAdapter.inspect,
-							},
-						),
-					),
-				]
+			: [createPrettyTransport(resolvedOptions.logToConsole)]
 
 	// JSON transport
 	if (resolvedOptions.logJsonToConsole !== false) {
@@ -500,7 +519,13 @@ export const log = new Proxy({} as ILogLayer, {
  * @param options - The options to configure the logger with.
  */
 export function setDefaultLogOptions(options: LogOptions): void {
-	currentOptions = defu(options, currentOptions)
+	const { logToConsole } = options
+	currentOptions = defu(
+		// Merging a log target into a configuration object, or the reverse, would
+		// lose the options in the configuration object
+		isILogBasic(logToConsole) ? { ...options, logToConsole: { logger: logToConsole } } : options,
+		currentOptions,
+	)
 	// Will be lazily recreated on next access through the proxy
 	_log = undefined
 	boundMethodCache = new Map()
@@ -542,6 +567,14 @@ export function isNoColorSet(): boolean {
  */
 export function isForceColorSet(): boolean {
 	return isEnvDefined('FORCE_COLOR')
+}
+
+/**
+ * Check if the terminal says it can't show colors. Tinyrainbow ignores this on
+ * Windows and in CI.
+ */
+function isDumbTerminal(): boolean {
+	return typeof process !== 'undefined' && process.env.TERM === 'dumb'
 }
 
 /**

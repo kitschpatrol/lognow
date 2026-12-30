@@ -235,6 +235,8 @@ Defaults to `true`.
 
 Alternately, set to any Console- or Stream-like log target, or a partial `PrettyBasicTransportConfig` object to override the default configuration. (If you don't define a log target explicitly, `process.stderr` is used in Node.js and `console` is used in the browser.)
 
+In Node.js, messages are colored and wrapped only if they're logged to a terminal. Output that's redirected to a file or piped to another program is left plain. Set `colorize` in the configuration object to turn colors on or off regardless.
+
 #### `logJsonToFile`
 
 Set to `true` or `false` to enable or disable file logging. When enabled, logs are written as newline-delimited JSON objects (JSONL) to disk.
@@ -337,6 +339,8 @@ In Node.js-like environments, Lognow respects several environment variables:
 - `DEBUG` - Enables verbose logging (equivalent to `verbose: true`)
 
 These environment variables override any code-level configuration.
+
+Some environments show colors even though they aren't terminals, including GitHub Actions and most other CI services. Set `FORCE_COLOR=1` to get colored logs there.
 
 Example:
 

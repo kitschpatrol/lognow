@@ -43,4 +43,5 @@ export const browserPlatformAdapter: PlatformAdapter = {
 	},
 	getTerminalWidth,
 	inspect: nodeInspectExtracted,
+	isInteractive: () => true,
 }

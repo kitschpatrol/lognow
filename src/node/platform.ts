@@ -6,12 +6,15 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
+import { isatty } from 'node:tty'
 import { inspect as nodeInspect } from 'node:util'
+import { isMainThread } from 'node:worker_threads'
 import terminalSize from 'terminal-size'
 import untildify from 'untildify'
-import type { PlatformAdapter } from '../log.js'
+import type { ILogBasic, PlatformAdapter } from '../log.js'
 import type { JsonFileTransportConfig } from '../loglayer/json-file-transport.js'
 import { LOGNOW_ELECTRON_IPC_CHANNEL } from '../electron-bridge.js'
+import { createLogBasicTypedTarget } from '../log.js'
 import { JsonFileTransport } from '../loglayer/json-file-transport.js'
 
 /**
@@ -198,6 +201,43 @@ function getTerminalWidth(): number {
 	return cachedTerminalWidth
 }
 
+/**
+ * Check if one of the standard streams is a terminal. In worker threads, the
+ * stream itself doesn't know, but by default its output is forwarded to the
+ * main thread's stream, which has the same file descriptor.
+ */
+function isTerminal(stream: NodeJS.WriteStream | undefined, fileDescriptor: number): boolean {
+	return stream?.isTTY === true || (!isMainThread && isatty(fileDescriptor))
+}
+
+/**
+ * Check if a log target's output goes to a terminal.
+ */
+function isInteractive(target: ILogBasic): boolean {
+	const typedTarget = createLogBasicTypedTarget(target)
+
+	switch (typedTarget.type) {
+		// Consoles write to either stream depending on the log level, and don't say
+		// if they write anywhere else
+		case 'Console':
+		case 'ConsoleLike': {
+			return isTerminal(process.stdout, 1) && isTerminal(process.stderr, 2)
+		}
+
+		case 'StreamLike': {
+			return 'isTTY' in typedTarget.target && typedTarget.target.isTTY === true
+		}
+
+		case 'StreamStderr': {
+			return isTerminal(process.stderr, 2)
+		}
+
+		case 'StreamStdout': {
+			return isTerminal(process.stdout, 1)
+		}
+	}
+}
+
 // Loggers that opted in to receiving renderer logs via `receiveRendererLogs`
 const rendererLogReceivers = new Set<ILogLayer>()
 let droppedMessageWarningShown = false
@@ -257,5 +297,6 @@ export const nodePlatformAdapter: PlatformAdapter = {
 	getName,
 	getTerminalWidth,
 	inspect: nodeInspect,
+	isInteractive,
 	registerRendererLogReceiver,
 }
