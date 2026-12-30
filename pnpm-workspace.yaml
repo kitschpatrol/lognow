@@ -27,13 +27,20 @@ minimumReleaseAgeExclude:
   - magicast@0.6.1
   - prettier-plugin-jsdoc@1.11.1
 overrides:
-  # These callers use glob's promise API. Remove each override when the caller upgrades from glob 10.
+  # Uses glob's promise API. Remove when the caller upgrades from glob 10.
   '@npmcli/map-workspaces@3>glob@10': ^15.0.0
+  # minimatch 9 has no fix for GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4. Remove when the caller upgrades from minimatch 9.
+  '@npmcli/map-workspaces@3>minimatch@9': ^11.0.8
+  # Uses glob's promise API. Remove when the caller upgrades from glob 10.
   '@npmcli/package-json@5>glob@10': ^15.0.0
   # Remove once the installed version declares ESLint 10 support.
   # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
   # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
   eslint-plugin-jsx-a11y@6>eslint:peer: ^10.0.0
+  # domutils 3 has no fix for its denial of service advisories. eslint-plugin-html and postcss-html load it through
+  # htmlparser2 but only use the parser and tokenizer. Remove each override when that htmlparser2 version leaves the tree.
+  'htmlparser2@10>domutils@3': ^4.1.0
+  'htmlparser2@9>domutils@3': ^4.1.0
   normalize-package-data: ^8.0.0
   # unified-engine 11 uses hasMagic() and the promise returned by glob(). Remove when v11 leaves the tree.
   'unified-engine@11>glob@10': ^15.0.0

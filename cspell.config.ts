@@ -1,5 +1,5 @@
 import { cspellConfig } from '@kitschpatrol/cspell-config'
 
 export default cspellConfig({
-	words: ['ansicolor', 'bivariant', 'KHTML', 'tinyrainbow'],
+	words: ['ansicolor', 'bivariant', 'domutils', 'KHTML', 'tinyrainbow'],
 })
