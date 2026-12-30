@@ -10,7 +10,6 @@ import type { ILogLayer, LogLayerTransport } from 'loglayer'
 import { defu } from 'defu'
 import { lazy, LogLayer, LogLevel, MockLogLayer } from 'loglayer'
 import { serializeError } from 'serialize-error'
-import { isSupported as isColorSupported } from 'tinyrainbow'
 import type { JsonBasicTransportConfig } from './loglayer/json-basic-transport'
 import type { JsonFileTransportConfig } from './loglayer/json-file-transport'
 import type { PrettyBasicTransportConfig } from './loglayer/pretty-basic-transport'
@@ -120,6 +119,8 @@ export type PlatformAdapter = {
 	getName: () => string | undefined
 	getTerminalWidth: () => number
 	inspect: (object: unknown, options?: InspectOptions) => string
+	/** Check if the terminal or browser console can show ANSI colors. */
+	isColorSupported: (target: ILogBasic) => boolean
 	/**
 	 * Check if a log target's output goes straight to a terminal or a browser
 	 * console, as opposed to a file or another program.
@@ -185,7 +186,7 @@ function createPrettyTransport(
 		defu(
 			{ ...config, logger },
 			{
-				colorize: isInteractive && !isDumbTerminal() && isColorSupported(),
+				colorize: isInteractive && !isDumbTerminal() && platformAdapter.isColorSupported(logger),
 				getTerminalWidth: isInteractive ? platformAdapter.getTerminalWidth : () => Infinity,
 				inspect: platformAdapter.inspect,
 			},

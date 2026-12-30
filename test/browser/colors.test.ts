@@ -2,7 +2,9 @@
  * Tests for colors and line wrapping in browsers
  */
 
-import { expect, it, vi } from 'vitest'
+/* eslint-disable node/no-unsupported-features/node-builtins -- Runs in a browser, which has `navigator` */
+
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createLogger } from '../../src/browser/index.js'
 import { getCallString, stripDynamic } from '../helpers/test-helpers.js'
 
@@ -43,6 +45,57 @@ it('should not color any part of the output if the browser does not support it',
 	}
 
 	expect(getCallString(write)).not.toContain(ESCAPE)
+})
+
+describe('if a bundler defines process', () => {
+	beforeEach(() => {
+		vi.stubGlobal('process', { env: {} })
+	})
+
+	afterEach(() => {
+		vi.unstubAllGlobals()
+		vi.stubGlobal('chrome', {})
+	})
+
+	const webView =
+		'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)'
+	const safari = `${webView} Version/18.5 Mobile/15E148 Safari/604.1`
+	const firefox =
+		'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:145.0) Gecko/20100101 Firefox/145.0'
+
+	it.each([
+		{ browser: 'Safari', navigator: { userAgent: safari } },
+		{ browser: 'an iOS web view', navigator: { userAgent: webView } },
+		{ browser: 'Firefox', navigator: { userAgent: firefox } },
+	])('should not color console output in $browser', ({ navigator }) => {
+		vi.stubGlobal('navigator', navigator)
+		const mockConsole = { debug: vi.fn(), error: vi.fn(), info: vi.fn(), warn: vi.fn() }
+		createLogger({ logToConsole: mockConsole, name: 'test' }).info('Hello')
+		expect(getCallString(mockConsole.info)).not.toContain(ESCAPE)
+	})
+
+	it('should color stream output in Safari, since it does not go to the console', () => {
+		vi.stubGlobal('navigator', { userAgent: safari })
+		const write = vi.fn()
+		createLogger({ logToConsole: { write }, name: 'test' }).info('Hello')
+		expect(getCallString(write).replace(TIME_REGEX, 'TIME')).toBe(`${COLORED_MESSAGE}\n`)
+	})
+
+	it.each([
+		{ navigator: { userAgent: navigator.userAgent }, runtime: 'Chrome' },
+		{
+			navigator: { userAgent: safari, userAgentData: {} },
+			runtime: 'Chrome while it emulates an iPhone',
+		},
+		{ navigator: { userAgent: 'Cloudflare-Workers' }, runtime: 'Cloudflare Workers' },
+		{ navigator: { product: 'ReactNative' }, runtime: 'React Native' },
+		{ navigator: undefined, runtime: 'a runtime without a navigator' },
+	])('should color console output in $runtime', ({ navigator }) => {
+		vi.stubGlobal('navigator', navigator)
+		const mockConsole = { debug: vi.fn(), error: vi.fn(), info: vi.fn(), warn: vi.fn() }
+		createLogger({ logToConsole: mockConsole, name: 'test' }).info('Hello')
+		expect(getCallString(mockConsole.info).replace(TIME_REGEX, 'TIME')).toBe(COLORED_MESSAGE)
+	})
 })
 
 it('should wrap long messages at 120 columns', () => {

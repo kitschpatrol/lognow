@@ -259,6 +259,19 @@ describe('color overrides', () => {
 		expect(getOutput(stream)).toBe(PLAIN_OUTPUT)
 	})
 
+	it('should not color any part of the output if --no-color is passed', async () => {
+		process.argv.push('--no-color')
+		const stream = createStream({ isTTY: true })
+
+		try {
+			await logEntry(stream)
+		} finally {
+			process.argv.pop()
+		}
+
+		expect(getOutput(stream)).toBe(PLAIN_OUTPUT)
+	})
+
 	it('should color everything in a dumb terminal if colorize is true', async () => {
 		vi.stubEnv('TERM', 'dumb')
 		const stream = createStream({ isTTY: true })

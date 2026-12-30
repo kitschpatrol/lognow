@@ -10,6 +10,7 @@ import { isatty } from 'node:tty'
 import { inspect as nodeInspect } from 'node:util'
 import { isMainThread } from 'node:worker_threads'
 import terminalSize from 'terminal-size'
+import { isSupported } from 'tinyrainbow'
 import untildify from 'untildify'
 import type { ILogBasic, PlatformAdapter } from '../log.js'
 import type { JsonFileTransportConfig } from '../loglayer/json-file-transport.js'
@@ -306,6 +307,7 @@ export const nodePlatformAdapter: PlatformAdapter = {
 	getName,
 	getTerminalWidth,
 	inspect: nodeInspect,
+	isColorSupported: isSupported,
 	isInteractive,
 	registerRendererLogReceiver,
 }
