@@ -291,6 +291,15 @@ describe('setDefaultLogOptions', () => {
 })
 
 describe('line wrapping', () => {
+	beforeEach(() => {
+		// The terminal width is cached when it's first needed
+		vi.resetModules()
+	})
+
+	afterEach(() => {
+		vi.doUnmock('terminal-size')
+	})
+
 	async function getLines(options: LogOptions['logToConsole'], stream: Stream): Promise<string[]> {
 		const { createLogger } = await import('../../src/node/index.js')
 		createLogger({ logToConsole: options, name: 'test' }).info(LONG_MESSAGE)
@@ -302,6 +311,31 @@ describe('line wrapping', () => {
 		const lines = await getLines({ colorize: false, logger: stream }, stream)
 		expect(lines.length).toBeGreaterThan(1)
 		expect(lines.join(' ')).toBe(`TIME INFO  [test] ${LONG_MESSAGE}`)
+	})
+
+	it('should assume 80 columns while the terminal reports a width of 0', async () => {
+		const terminalSize = vi.fn(() => ({ columns: 0, rows: 0 }))
+		vi.doMock('terminal-size', () => ({ default: terminalSize }))
+
+		async function getLongestLine(): Promise<number> {
+			const stream = createStream({ isTTY: true })
+			const lines = await getLines({ colorize: false, logger: stream }, stream)
+			return Math.max(...lines.map((line) => line.length))
+		}
+
+		const unknown = await getLongestLine()
+		terminalSize.mockReturnValue({ columns: 40, rows: 24 })
+		process.emit('SIGWINCH')
+		const resized = await getLongestLine()
+		terminalSize.mockReturnValue({ columns: 0, rows: 0 })
+		process.emit('SIGWINCH')
+		const unknownAgain = await getLongestLine()
+
+		// The words are up to 6 characters long, so lines can be a bit shorter
+		expect(unknown).toBeGreaterThan(80 - 7)
+		expect(unknown).toBeLessThanOrEqual(80)
+		expect(resized).toBeLessThanOrEqual(40)
+		expect(unknownAgain).toBe(unknown)
 	})
 
 	it('should wrap long messages in a dumb terminal', async () => {

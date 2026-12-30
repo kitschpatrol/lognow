@@ -186,15 +186,24 @@ function createFileTransport(
 let cachedTerminalWidth: number | undefined
 
 /**
+ * Ask the terminal for its width. Terminals created by scripts report 0 if
+ * their size was never set, so assume a standard width instead.
+ */
+function queryTerminalWidth(): number {
+	const { columns } = terminalSize()
+	return columns > 0 ? columns : 80
+}
+
+/**
  * Get the terminal width.
  *
  * @returns The terminal width.
  */
 function getTerminalWidth(): number {
 	if (cachedTerminalWidth === undefined) {
-		cachedTerminalWidth = terminalSize().columns
+		cachedTerminalWidth = queryTerminalWidth()
 		process.on('SIGWINCH', () => {
-			cachedTerminalWidth = terminalSize().columns
+			cachedTerminalWidth = queryTerminalWidth()
 		})
 	}
 
