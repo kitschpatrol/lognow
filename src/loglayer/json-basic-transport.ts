@@ -121,7 +121,7 @@ export class JsonBasicTransport extends BaseTransport<ILogBasic> {
 					case LogLevel.trace:
 					case 'trace': {
 						const { target } = this.typedTarget
-						if (target.trace === undefined) {
+						if (target.trace === undefined || isNodeConsole(target)) {
 							target.debug(logString)
 						} else {
 							target.trace(logString)
@@ -151,4 +151,14 @@ export class JsonBasicTransport extends BaseTransport<ILogBasic> {
 
 		return params.messages
 	}
+}
+
+/**
+ * Check if a console is the global one in Node.js, or an instance of its
+ * `Console` class. Their `trace` method adds a prefix and a stack trace to the
+ * message, so it's no longer valid JSON. Browsers show the stack trace
+ * separately.
+ */
+function isNodeConsole(target: LogBasicTypedTarget['target']): boolean {
+	return '_stdout' in target
 }

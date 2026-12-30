@@ -250,6 +250,19 @@ describe('browser-specific: JSON output', () => {
 		`)
 	})
 
+	it('should keep trace logs at the trace level of the browser console', () => {
+		const debug = vi.spyOn(console, 'debug').mockImplementation(() => undefined)
+		const trace = vi.spyOn(console, 'trace').mockImplementation(() => undefined)
+
+		try {
+			createLogger({ logJsonToConsole: true, logToConsole: false, verbose: true }).trace('Hello')
+			expect(debug).not.toHaveBeenCalled()
+			expect(trace).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('"level":"trace"'))
+		} finally {
+			vi.restoreAllMocks()
+		}
+	})
+
 	it('should output pretty JSON to console', () => {
 		const mockConsole = {
 			debug: vi.fn(),

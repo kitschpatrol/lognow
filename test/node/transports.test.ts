@@ -2,6 +2,8 @@
  * Transport tests for Node.js environment
  */
 
+import nodeConsole, { Console } from 'node:console'
+import { Writable } from 'node:stream'
 import { stripVTControlCharacters } from 'node:util'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { JsonBasicTransportConfig } from '../../src/node/index.js'
@@ -526,6 +528,57 @@ describe('JsonBasicTransport', () => {
 		const parsed: unknown = JSON.parse(output[0] ?? '')
 
 		expect(parsed).toHaveProperty('metadata.circular.self', '[Circular: 2]')
+	})
+})
+
+describe('JSON logs to a Node.js console', () => {
+	class AppConsole extends Console {}
+
+	it.each([
+		{ createConsole: (stream: Writable) => new Console(stream, stream), description: 'a console' },
+		{
+			createConsole: (stream: Writable) => new AppConsole(stream, stream),
+			description: 'a subclass',
+		},
+	])('should be valid JSON at every level for $description', ({ createConsole }) => {
+		const chunks: string[] = []
+		const stream = new Writable({
+			write(chunk, _, callback) {
+				chunks.push(String(chunk))
+				callback()
+			},
+		})
+		const logger = createLogger({
+			logJsonToConsole: createConsole(stream),
+			logToConsole: false,
+			verbose: true,
+		})
+
+		const levels = ['trace', 'debug', 'info', 'warn', 'error', 'fatal'] as const
+		for (const level of levels) {
+			logger[level]('Hello')
+		}
+
+		const lines = chunks.join('').trimEnd().split('\n')
+		expect(lines.map((line) => (JSON.parse(line) as { level: string }).level)).toEqual(levels)
+	})
+
+	it('should send trace logs to debug for the global console', () => {
+		// Vitest replaces the global console, but not the module's export
+		const debug = vi.spyOn(nodeConsole, 'debug').mockImplementation(() => undefined)
+		const trace = vi.spyOn(nodeConsole, 'trace').mockImplementation(() => undefined)
+
+		try {
+			createLogger({
+				logJsonToConsole: nodeConsole,
+				logToConsole: false,
+				verbose: true,
+			}).trace('Hello')
+			expect(trace).not.toHaveBeenCalled()
+			expect(debug).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('"level":"trace"'))
+		} finally {
+			vi.restoreAllMocks()
+		}
 	})
 })
 
