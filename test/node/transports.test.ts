@@ -3,7 +3,8 @@
  */
 
 import { stripVTControlCharacters } from 'node:util'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { JsonBasicTransportConfig } from '../../src/node/index.js'
 import { JsonBasicTransport } from '../../src/loglayer/json-basic-transport.js'
 import { PrettyBasicTransport } from '../../src/loglayer/pretty-basic-transport.js'
 import { createLogger } from '../../src/node/index.js'
@@ -525,6 +526,52 @@ describe('JsonBasicTransport', () => {
 		const parsed: unknown = JSON.parse(output[0] ?? '')
 
 		expect(parsed).toHaveProperty('metadata.circular.self', '[Circular: 2]')
+	})
+})
+
+describe('JSON console colors', () => {
+	afterEach(() => {
+		vi.unstubAllEnvs()
+	})
+
+	function getJsonOutput(options: JsonBasicTransportConfig, variables: string[]): string {
+		for (const name of ['FORCE_COLOR', 'NO_COLOR']) {
+			vi.stubEnv(name, variables.includes(name) ? '1' : undefined)
+		}
+
+		const write = vi.fn<(chunk: string) => void>()
+		createLogger({
+			logJsonToConsole: { ...options, logger: { write } },
+			logToConsole: false,
+		}).info('Hello')
+		return write.mock.calls.map(([chunk]) => chunk).join('')
+	}
+
+	it.each([
+		{ options: {}, variables: [] },
+		{ options: {}, variables: ['FORCE_COLOR'] },
+		{ options: { colorize: false }, variables: ['FORCE_COLOR'] },
+		{ options: {}, variables: ['FORCE_COLOR', 'NO_COLOR'] },
+		{ options: { colorize: true }, variables: ['NO_COLOR'] },
+	])('should be valid JSON with $options and $variables', ({ options, variables }) => {
+		expect(JSON.parse(getJsonOutput(options, variables))).toHaveProperty('messages', ['Hello'])
+	})
+
+	it.each([
+		{ options: { colorize: true }, variables: [] },
+		{ options: { pretty: true }, variables: ['FORCE_COLOR'] },
+		{ options: { colorize: false, pretty: true }, variables: ['FORCE_COLOR'] },
+		{ options: { colorize: true }, variables: ['FORCE_COLOR', 'NO_COLOR'] },
+		{ options: { pretty: true }, variables: ['FORCE_COLOR', 'NO_COLOR'] },
+	])('should be colored with $options and $variables', ({ options, variables }) => {
+		expect(getJsonOutput(options, variables)).toContain(`${ESCAPE}[32m'Hello'${ESCAPE}[39m`)
+	})
+
+	it.each([
+		{ options: { pretty: true }, variables: [] },
+		{ options: { colorize: true, pretty: true }, variables: ['NO_COLOR'] },
+	])('should not be colored with $options and $variables', ({ options, variables }) => {
+		expect(getJsonOutput(options, variables)).not.toContain(ESCAPE)
 	})
 })
 

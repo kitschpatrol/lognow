@@ -340,7 +340,7 @@ In Node.js-like environments, Lognow respects several environment variables:
 
 These environment variables override any code-level configuration.
 
-Some environments show colors even though they aren't terminals, including GitHub Actions and most other CI services. Set `FORCE_COLOR=1` to get colored logs there.
+Some environments show colors even though they aren't terminals, including GitHub Actions and most other CI services. Set `FORCE_COLOR=1` to get colored logs there. This doesn't affect `logJsonToConsole` unless its `pretty` or `colorize` option is on, so that its output remains valid JSON.
 
 Example:
 

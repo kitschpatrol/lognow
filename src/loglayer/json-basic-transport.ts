@@ -56,12 +56,11 @@ export class JsonBasicTransport extends BaseTransport<ILogBasic> {
 			JSON_BASIC_TRANSPORT_CONFIG_DEFAULTS,
 		) as Required<JsonBasicTransportConfig>
 
-		if (isNoColorSet()) {
-			resolvedConfig.colorize = false
-		}
-
-		if (isForceColorSet()) {
+		// Without either option, the output has to remain valid JSON
+		if (isForceColorSet() && (resolvedConfig.colorize || resolvedConfig.pretty)) {
 			resolvedConfig.colorize = true
+		} else if (isNoColorSet()) {
+			resolvedConfig.colorize = false
 		}
 
 		super(resolvedConfig)
