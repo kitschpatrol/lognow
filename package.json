@@ -72,7 +72,7 @@
 		"@loglayer/transport-log-file-rotation": "^3.3.0",
 		"@types/node": "~22.12.0",
 		"defu": "^6.1.7",
-		"fast-wrap-ansi": "0.2.2",
+		"fast-wrap-ansi": "0.2.4",
 		"filenamify": "^7.0.3",
 		"loglayer": "^9.4.0",
 		"next-json": "^0.5.3",
