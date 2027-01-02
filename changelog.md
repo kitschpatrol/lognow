@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [0.9.2] - 2027-01-01
+
+### Fixed
+
+- Keep combining marks with their base characters when wrapping pretty log messages by updating `fast-wrap-ansi` from `0.2.2` to `0.2.4` in the package and the `lognow/standalone` browser bundle.
+
+### Maintenance
+
+- Override `glob` 14 with `glob` 15 for `@npmcli/map-workspaces` and `@npmcli/package-json` to address two development-only security advisories.
+- Remove 25 expired pnpm release-age exemptions and the obsolete `normalize-package-data` override.
+- Update the MIT license copyright year to 2027.
+
 ## [0.9.1] - 2026-12-29
 
 ### Changed
@@ -488,3 +500,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [0.8.10]: https://github.com/kitschpatrol/lognow/compare/v0.8.9...v0.8.10
 [0.9.0]: https://github.com/kitschpatrol/lognow/compare/v0.8.10...v0.9.0
 [0.9.1]: https://github.com/kitschpatrol/lognow/compare/v0.9.0...v0.9.1
+[0.9.2]: https://github.com/kitschpatrol/lognow/compare/v0.9.1...v0.9.2
